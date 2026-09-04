@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yeavpn — быстрый и надёжный VPN-сервис</title>
+  <meta name="description" content="yeavpn — официальный VPN-сервис: быстрый, надёжный и безопасный доступ к интернету. Подключение за 2 минуты через Telegram-бота.">
+  <meta property="og:title" content="yeavpn — быстрый и надёжный VPN">
+  <meta property="og:description" content="Официальный сайт VPN-сервиса yeavpn: бот, поддержка, пользовательское соглашение.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg2: #161b22;
+      --accent: #4f9cf9;
+      --accent2: #38bdf8;
+      --text: #e6edf3;
+      --text2: #8b949e;
+      --border: #30363d;
+      --green: #3fb950;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0d1b3a 0%, #0d1117 60%);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 30px; font-weight: 800; letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .logo .shield {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .hero h1 { font-size: 40px; font-weight: 800; margin-bottom: 12px; }
+    .hero p.sub { font-size: 18px; color: var(--text2); max-width: 620px; margin: 0 auto 28px; }
+    .hero .stats { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; color: var(--text2); font-size: 15px; margin-bottom: 32px; }
+    .hero .stats b { color: var(--text); display: block; font-size: 20px; }
+
+    .btn {
+      display: inline-block; padding: 14px 34px; border-radius: 12px;
+      font-size: 17px; font-weight: 700; transition: transform .15s, box-shadow .15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff !important; box-shadow: 0 8px 24px rgba(56,189,248,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-ghost {
+      background: transparent; border: 2px solid var(--border); color: var(--text) !important;
+      margin-left: 12px;
+    }
+    .btn-ghost:hover { border-color: var(--accent2); text-decoration: none; }
+
+    /* Sections */
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 26px; font-weight: 800; margin-bottom: 20px; }
+    h3 { font-size: 18px; font-weight: 700; margin: 22px 0 8px; color: var(--accent2); }
+
+    .lead { color: var(--text2); font-size: 16px; margin-bottom: 24px; }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+    .feature {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .feature .icon { font-size: 28px; display: block; margin-bottom: 10px; }
+    .feature b { display: block; font-size: 16px; margin-bottom: 6px; }
+    .feature p { font-size: 14px; color: var(--text2); }
+
+    /* Tariffs */
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+    .plan {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      text-align: center; position: relative; transition: border-color .15s;
+    }
+    .plan:hover { border-color: var(--accent2); }
+    .plan .price { font-size: 28px; font-weight: 800; color: var(--text); }
+    .plan .price small { font-size: 15px; color: var(--text2); }
+    .plan .len { color: var(--text2); font-size: 14px; margin-top: 4px; }
+    .plan.hot { border-color: var(--green); }
+
+    /* Cards (bots / support) */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      text-align: center;
+    }
+    .card .big { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .card .big a { color: var(--text); }
+    .card .big a:hover { color: var(--accent2); text-decoration: none; }
+    .card p { color: var(--text2); font-size: 14px; margin-bottom: 16px; }
+    .card .chip {
+      display: inline-block; background: rgba(56,189,248,.15); border: 1px solid rgba(56,189,248,.4);
+      color: var(--accent2); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+    .card .chip.green { background: rgba(63,185,80,.15); border-color: rgba(63,185,80,.4); color: var(--green); }
+
+    /* Terms */
+    .terms { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; }
+    .terms h3 { margin-top: 0; }
+    .terms ol { padding-left: 20px; }
+    .terms ol > li { margin: 10px 0; color: var(--text2); }
+    .terms ol > li b { color: var(--text); }
+
+    footer { padding: 32px 0; text-align: center; color: var(--text2); font-size: 14px; }
+    footer a { color: var(--text2); }
+    footer a:hover { color: var(--accent2); }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 30px; }
+      .btn-ghost { margin-left: 0; margin-top: 10px; }
+      .btn { display: block; width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="container">
+      <div class="logo">
+        <span class="shield">&#9889;</span>
+        <span>yeavpn</span>
+      </div>
+      <h1>Быстрый и надёжный VPN</h1>
+      <p class="sub">Свободный и безопасный доступ к интернету. Подключение за 2 минуты — просто напишите нашему боту в Telegram.</p>
+      <div class="stats">
+        <div><b>160</b>подписок продано</div>
+        <div><b>32 000 &#8381;</b>доверия пользователей</div>
+        <div><b>24/7</b>поддержка</div>
+      </div>
+      <a class="btn btn-primary" href="https://t.me/yeavpn_original_bot">Запустить бота</a>
+      <a class="btn btn-ghost" href="https://t.me/yeavpn">Наш канал</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <h2>Почему yeavpn?</h2>
+      <p class="lead">Больше чем просто VPN — это ваша свобода, безопасность и скорость в любом месте.</p>
+      <div class="features">
+        <div class="feature"><span class="icon">&#128274;</span><b>Безопасность</b><p>Шифрование трафика и защита персональных данных.</p></div>
+        <div class="feature"><span class="icon">&#128640;</span><b>Высокая скорость</b><p>Стабильное соединение для стриминга, игр и работы.</p></div>
+        <div class="feature"><span class="icon">&#127760;</span><b>Свободный интернет</b><p>Обходите блокировки и ограничения.</p></div>
+        <div class="feature"><span class="icon">&#128221;</span><b>Простота</b><p>Всё происходит в Telegram-боте — без сложных настроек.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Тарифы</h2>
+      <p class="lead">Гибкие тарифные планы на любой срок. Оплата прямо в боте.</p>
+      <div class="plans">
+        <div class="plan"><div class="price">59 <small>&#8381;</small></div><div class="len">1 месяц</div></div>
+        <div class="plan"><div class="price">100 <small>&#8381;</small></div><div class="len">2 месяца</div></div>
+        <div class="plan hot"><div class="price">135 <small>&#8381;</small></div><div class="len">3 месяца</div></div>
+        <div class="plan"><div class="price">250 <small>&#8381;</small></div><div class="len">6 месяцев</div></div>
+        <div class="plan"><div class="price">350 <small>&#8381;</small></div><div class="len">12 месяцев</div></div>
+      </div>
+      <p class="lead" style="margin-top:24px; margin-bottom:0;">Есть пробный период — проверьте сервис перед покупкой.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Наши боты</h2>
+      <p class="lead">Основной бот — для покупки и управления подпиской. Резервный — на случай технических работ.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="big"><a href="https://t.me/yeavpn_original_bot">@yeavpn_original_bot</a></div>
+          <p>Основной официальный бот. Покупка подписки, пробный период, моя лицензия, установка.</p>
+          <span class="chip green">РЕКОМЕНДУЕМ</span>
+        </div>
+        <div class="card">
+          <div class="big"><a href="https://t.me/yeavpn_reserve_bot">@yeavpn_reserve_bot</a></div>
+          <p>Резервный бот. Дублирует основной для надёжности — используйте при необходимости.</p>
+          <span class="chip">РЕЗЕРВНЫЙ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Поддержка</h2>
+      <p class="lead">Возникли вопросы по оплате, установке или работе сервиса? Мы всегда на связи.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="big"><a href="https://t.me/savimass">@savimass</a></div>
+          <p>Напишите в поддержку — поможем с установкой, оплатой и решением любых вопросов.</p>
+          <a class="btn btn-primary" href="https://t.me/savimass">Написать в поддержку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Пользовательское соглашение</h2>
+      <div class="terms">
+        <ol>
+          <li><b>Общие положения.</b> Настоящее Соглашение регулирует отношения между Администрацией сервиса и Пользователем при использовании услуг доступа к сети Интернет (VPN). Используя сервис, Пользователь подтверждает, что ознакомился, понял и полностью согласен с его условиями. Администрация вправе вносить изменения — новая редакция вступает в силу с момента публикации.</li>
+          <li><b>Предмет соглашения.</b> Администрация предоставляет Пользователю неисключительное, ограниченное право использования сервиса VPN-доступа на условиях оплаты выбранного тарифа. Сервис предоставляется на срок, соответствующий выбранному тарифу, с даты активации подписки.</li>
+          <li><b>Условия приобретения.</b> Пользователь выбирает тариф и производит оплату через доступный способ. Подписка активируется автоматически после подтверждения оплаты (или вручную Администрацией при проверке перевода). Неверная или недостаточная сумма оплаты не гарантирует активацию.</li>
+          <li><b>Права и обязанности Пользователя.</b> Пользователь обязуется не распространять персональные данные для бесплатного доступа третьих лиц и не использовать сервис для незаконной деятельности (вредоносное ПО, взлом, мошенничество).</li>
+          <li><b>Права и обязанности Администрации.</b> Администрация обеспечивает работу сервиса в обычном режиме, но не гарантирует бесперебойность на 100% и вправе приостановить подписку при нарушении условий.</li>
+          <li><b>Возврат средств.</b> Возврат осуществляется по обращению Пользователя при наличии обоснованных причин (неоказание услуги по вине Администрации). Возврат за частично использованную подписку возможен в индивидуальном порядке.</li>
+          <li><b>Ответственность.</b> Администрация не несёт ответственности за невозможность использования сервиса по причинам, не зависящим от её воли. Пользователь самостоятельно отвечает за действия, совершённые с использованием предоставленного доступа.</li>
+          <li><b>Контакты.</b> По вопросам работы сервиса, оплаты и возвратов обращайтесь в поддержку <a href="https://t.me/savimass">@savimass</a>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; yeavpn. Официальный VPN-сервис.<br>
+      Бот: <a href="https://t.me/yeavpn_original_bot">@yeavpn_original_bot</a> · Резервный: <a href="https://t.me/yeavpn_reserve_bot">@yeavpn_reserve_bot</a> · Поддержка: <a href="https://t.me/savimass">@savimass</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
