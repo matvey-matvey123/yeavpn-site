@@ -571,3 +571,107 @@ h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 14px; }
   body { background: #fff; color: #000; }
   .card, .plan, .terms { border: 1px solid #ccc; background: #fff; }
 }
+
+
+/* ===================== Дополнения (расширенная версия) ===================== */
+
+/* Иконки вне .feature */
+.icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 13px;
+  background: var(--grad-soft);
+  border: 1px solid var(--border);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--accent-2);
+  margin-bottom: 18px;
+}
+.icon-wrap svg { width: 26px; height: 26px; }
+
+/* Одноколоночная сетка */
+.grid-1 { grid-template-columns: 1fr; }
+
+/* Полоса прогресса прокрутки */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 200;
+  background: var(--grad);
+  transition: width 0.05s linear;
+}
+
+/* Кнопка «наверх» */
+.scroll-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  z-index: 150;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 15, 26, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, border-color 0.2s ease, background 0.2s ease;
+  box-shadow: var(--shadow);
+}
+.scroll-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.scroll-top:hover { border-color: var(--accent-2); background: var(--surface-2); }
+.scroll-top:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.scroll-top svg { width: 22px; height: 22px; }
+
+/* Кнопка копирования @username */
+.handle { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.copy-btn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-2);
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-2); }
+.copy-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.copy-btn.is-copied { color: var(--green); background: rgba(63, 185, 80, 0.12); border-color: rgba(63, 185, 80, 0.4); }
+
+/* ------------------------------- FAQ ------------------------------------- */
+.faq { display: flex; flex-direction: column; gap: 12px; max-width: 820px; margin-inline: auto; }
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.faq-item[open] { border-color: var(--border-strong); background: var(--surface-2); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-size: 22px; font-weight: 700; line-height: 1;
+  color: var(--accent-2);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; border-radius: var(--radius); }
+.faq-body { padding: 0 22px 20px; color: var(--text-muted); font-size: 15px; }
+
+@media (max-width: 760px) {
+  .scroll-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+}
