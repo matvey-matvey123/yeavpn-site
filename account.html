@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — yeavpn</title>
+  <meta name="description" content="Личный кабинет yeavpn. Вход через Telegram-бот. Бесплатный сервер: пробный период и честный список источников бесплатных серверов в открытом доступе с предупреждениями о безопасности.">
+  <meta name="theme-color" content="#070a12">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://yeavpn.localhost.cc/account.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f9cf9'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M18 5 8 18h6l-2 9 10-13h-6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="yeavpn — на главную">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/></svg></span>
+        <span>yeavpn</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Главное меню">
+        <a href="index.html">Главная</a>
+        <a href="index.html#pricing">Тарифы</a>
+        <a href="index.html#support">Поддержка</a>
+        <a href="account.html" aria-current="page">Личный кабинет</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://t.me/yeavpn_original_bot" target="_blank" rel="noopener">Войти через Telegram</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- =============================== Hero =============================== -->
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="eyebrow">Аккаунт</span>
+        <h1>Личный <span class="grad">кабинет</span></h1>
+        <p class="hero-sub">Управление подпиской и доступом. Вход через Telegram. Здесь же — как получить бесплатный сервер.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://t.me/yeavpn_original_bot" target="_blank" rel="noopener">Войти через Telegram</a>
+          <a class="btn btn-ghost" href="#free-server">Бесплатный сервер</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Честно о том, что это ====================== -->
+    <section class="section">
+      <div class="container">
+        <div class="notice reveal">
+          <b>Честно о текущем состоянии.</b> Этот сайт — <b>статическая страница</b> (GitHub Pages): здесь нет серверной части, базы данных и системы авторизации. Поэтому <b>настоящий вход с логином/паролем и выдача серверов тут не работают</b> — и я не делаю поддельную форму «вход».
+          <ul>
+            <li>Реальный личный кабинет <b>yeavpn</b> — внутри <a href="https://t.me/yeavpn_original_bot" target="_blank" rel="noopener">Telegram-бота @yeavpn_original_bot</a>: покупка, пробный период, <b>«моя лицензия»</b>, установка.</li>
+            <li>Чтобы сделать <b>полноценный веб-вход</b> и автоматическую выдачу бесплатных серверов, нужен <b>бэкенд</b>: система аутентификации (например, OAuth/Telegram Login), база данных аккаунтов, хранилище и выдача VPN-конфигов/ключей, лимиты и защита от злоупотреблений. На статическом GitHub Pages это не развернуть.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Вход =============================== -->
+    <section class="section" id="login">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Вход</span>
+          <h2>Личный кабинет yeavpn</h2>
+          <p class="lead">Управление подпиской происходит в Telegram-боте. Отдельный веб-логин на этом сайте не требуется.</p>
+        </div>
+
+        <div class="card link-card reveal" style="max-width:560px;margin-inline:auto;">
+          <span class="tg-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.24 1.07-.88 1.33-1.78.83l-4.9-3.6-2.36 2.27c-.26.26-.48.48-.98.48l.35-5 9.1-8.22c.4-.35-.09-.55-.61-.2L6.1 12.9l-4.86-1.52c-1.06-.33-1.08-1.06.22-1.57l19.06-7.34c.88-.32 1.65.2 1.38 1.63Z"/></svg>
+            Вход через Telegram
+          </span>
+          <div class="handle"><a href="https://t.me/yeavpn_original_bot" target="_blank" rel="noopener">@yeavpn_original_bot</a></div>
+          <p>Откройте бота → «Старт» → <b>«моя лицензия»</b>. Там видно подписку, срок, установка и оплата.</p>
+          <a class="btn btn-primary btn-block" href="https://t.me/yeavpn_original_bot" target="_blank" rel="noopener">Войти / открыть кабинет</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== Бесплатный сервер ===================== -->
+    <section class="section" id="free-server">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Бесплатный сервер</span>
+          <h2>Как получить бесплатный сервер</h2>
+          <p class="lead">Два честных пути. Первый безопаснее. Второй — с важными оговорками.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- Вариант 1 -->
+          <article class="card reveal">
+            <span class="chip green" style="margin-bottom:12px;">Рекомендуем · безопаснее</span>
+            <h3>1) Пробный период yeavpn</h3>
+            <p style="color:var(--text-muted);font-size:15px;margin:8px 0 14px;">
+              Свой бесплатный доступ выдаёт сам сервис <b>yeavpn</b>: есть пробный период — проверьте сервис перед покупкой.
+              Никаких сторонних недоверенных узлов, поддержка 24/7, подключение за 2 минуты в боте.
+            </p>
+            <ul class="checklist" style="margin-bottom:16px;">
+              <li>бесплатный пробный период в боте</li>
+              <li>официальный сервис, а не случайный публичный сервер</li>
+              <li>установка по инструкции + поддержка</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="https://t.me/yeavpn_original_bot" target="_blank" rel="noopener">Получить бесплатный пробный</a>
+          </article>
+
+          <!-- Вариант 2 -->
+          <article class="card reveal">
+            <span class="chip" style="margin-bottom:12px;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4);color:#f5b942;">Сторонние · открытый доступ</span>
+            <h3>2) Бесплатные серверы в открытом доступе</h3>
+            <p style="color:var(--text-muted);font-size:15px;margin:8px 0 14px;">
+              Существуют публичные бесплатные VPN-узлы и общие списки конфигов. Но это <b>недоверенные</b> серверы:
+              ими часто делят многие люди, они могут быть медленными/нестабильными и <b>потенциально опасными</b>.
+            </p>
+            <ul class="checklist">
+              <li class="warn-item">нельзя гарантировать, что сервер работает сейчас</li>
+              <li class="warn-item">владелец узла теоретически видит ваш трафик</li>
+              <li class="warn-item">не для банкинга, паролей и личных данных</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" href="#sources" style="margin-top:16px;">Смотреть источники</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= Источники =============================== -->
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Открытый доступ</span>
+          <h2>Источники бесплатных серверов</h2>
+          <p class="lead">Список источников, которые можно проверить самому. Я <b>не проверял актуальность вживую</b> (веб-поиск в этой среде недоступен) и <b>не гарантирую</b> работу/безопасность. Конкретные IP/ключи здесь <b>не публикую</b>.</p>
+        </div>
+
+        <div class="notice danger reveal" style="margin-bottom:24px;">
+          <b>⚠️ Предупреждение о безопасности.</b> Бесплатные публичные VPN-серверы в открытом доступе — это риск.
+          <ul>
+            <li>Владелец или посторонние на общем узле могут <b>перехватывать/логировать трафик</b>, собирать данные, вставлять рекламу или вредоносный код, подменять сертификаты.</li>
+            <li>Могут быть медленными, перегруженными, исчезать без предупреждения, переставать работать.</li>
+            <li><b>Не используйте</b> такие серверы для банковских операций, ввода паролей, личной переписки, работы с конфиденциальными данными.</li>
+            <li>Конфиги из открытых списков <b>проверяйте сами</b> (не запускайте незнакомые скрипты, следите за DNS/Proxy-правилами).</li>
+            <li>Вы несёте ответственность за использование; соблюдайте законы своей страны. <b>yeavpn не отвечает</b> за сторонние бесплатные серверы и их безопасность.</li>
+          </ul>
+        </div>
+
+        <div class="source-list reveal">
+
+          <div class="source-item">
+            <div><span class="src-name">ProtonVPN Free</span><span class="src-tag trusted">доверенный сервис</span></div>
+            <div class="src-desc">Уважаемый провайдер с бесплатным тарифом (ограниченные серверы/страны и функции, без платных возможностей). Безопаснее случайных публичных узлов.</div>
+            <a href="https://protonvpn.com/free-vpn" target="_blank" rel="noopener">protonvpn.com/free-vpn</a>
+          </div>
+
+          <div class="source-item">
+            <div><span class="src-name">Windscribe Free</span><span class="src-tag trusted">доверенный сервис</span></div>
+            <div class="src-desc">Бесплатный тариф с лимитом трафика. Провайдер известен политикой приватности. Не то же самое, что «случайный сервер в открытом доступе».</div>
+            <a href="https://windscribe.com/" target="_blank" rel="noopener">windscribe.com</a>
+          </div>
+
+          <div class="source-item">
+            <div><span class="src-name">Cloudflare WARP (1.1.1.1)</span><span class="src-tag trusted">доверенный сервис</span></div>
+            <div class="src-desc">Бесплатный защищённый доступ от Cloudflare (приложение 1.1.1.1 / WARP). Не «сервер из открытого списка», но бесплатно и от крупного провайдера.</div>
+            <a href="https://1.1.1.1/" target="_blank" rel="noopener">1.1.1.1</a>
+          </div>
+
+          <div class="source-item">
+            <div><span class="src-name">VPNGate</span><span class="src-tag untrusted">недоверенные узлы</span></div>
+            <div class="src-desc">Академический проект: публичные временные VPN-серверы добровольцев + готовые конфиги (OpenVPN/SSL-VPN). Узлы недоверенные, нестабильные.</div>
+            <a href="https://www.vpngate.net/" target="_blank" rel="noopener">vpngate.net</a>
+          </div>
+
+          <div class="source-item">
+            <div><span class="src-name">Psiphon</span><span class="src-tag untrusted">обход цензуры</span></div>
+            <div class="src-desc">Бесплатный инструмент обхода блокировок. Не классический «сервер из списка», безопасность трафика не гарантируется.</div>
+            <a href="https://psiphon.ca/" target="_blank" rel="noopener">psiphon.ca</a>
+          </div>
+
+          <div class="source-item">
+            <div><span class="src-name">Tor Project</span><span class="src-tag untrusted">не VPN</span></div>
+            <div class="src-desc">Сеть анонимности (луковая маршрутизация). Не VPN и медленнее; для анонимности, не как замена VPN-сервера.</div>
+            <a href="https://www.torproject.org/" target="_blank" rel="noopener">torproject.org</a>
+          </div>
+
+          <div class="source-item">
+            <div><span class="src-name">Открытые списки VLESS / VMess / OpenVPN на GitHub</span><span class="src-tag untrusted">недоверенные</span></div>
+            <div class="src-desc">Общедоступные списки конфигов от неизвестных авторов. <b>Самый рискованный вариант</b>: любой может опубликовать. Проверяйте вручную, не доверяйте слепо.</div>
+            <a href="https://github.com/search?q=free+vless&type=repositories" target="_blank" rel="noopener">github.com/search?q=free+vless</a>
+          </div>
+
+        </div>
+
+        <p class="pricing-note reveal" style="margin-top:24px;">
+          Не нашли подходящий вариант? Безопасный <b>бесплатный</b> старт — <a href="https://t.me/yeavpn_original_bot" target="_blank" rel="noopener">пробный период yeavpn</a>, а для постоянного использования — надёжный платный тариф или <b>свой собственный сервер</b>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+        <span>© <span id="year">2026</span> yeavpn. Официальный VPN-сервис.</span>
+        <span><a href="index.html">Главная</a> · <a href="index.html#terms">Соглашение</a> · <a href="https://t.me/savimass" target="_blank" rel="noopener">Поддержка</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+</body>
+</html>
